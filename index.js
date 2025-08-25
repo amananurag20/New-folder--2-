@@ -1,33 +1,31 @@
-let balance=200000;
-let price=40000
+//promise
 
-// Function to place an order
-function placeOrder(product, payment) {
-  console.log(`Placing order for ${product}...`);
+let p1= new Promise(function executor(resolve,reject){
 
-  setTimeout(() => {
-    let isPaymentDone=payment();   
+  console.log("hi");
+  console.log("byee");
 
-    if(isPaymentDone){
-      console.log(`Order for ${product} has been placed.`);
-    }else{
-       console.log("order have not placed")
-    }
-  }, 2000);
-}
+  setTimeout(()=>{
+    reject("gaming");
+  },5000) 
 
-// Function to process payment
-function processPayment() {
-  if(balance<price){
-    console.log("payment failed");
-    return false;
-  }else{
-     console.log("payment successfull");
-    return true;
-  }
-  
-}
+});
 
-placeOrder("Laptop", processPayment);
+console.log(p1)
 
-//inversion of control
+p1.then(function(data){
+  console.log(".then executed",data)
+})
+
+p1.then(function(){
+  console.log("test done")
+});
+
+console.log("Ans",ans)
+
+
+p1.catch((data)=>{
+  console.log("Catch executed",data)
+})
+
+
